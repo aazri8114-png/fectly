@@ -25,3 +25,16 @@ Ekstraksi video dan pencarian memakai layanan pihak ketiga TikWM (`https://www.t
 Pemindaian preset mengambil caption dan komentar publik yang berhasil disediakan layanan. Bio kreator tidak selalu tersedia dan tidak diklaim sebagai sumber yang pasti. Pencarian otomatis di dalam aplikasi saat ini hanya memakai indeks TikTok; untuk YouTube/Telegram/Saluran WA, halaman tetap menampilkan tautan pencarian sumber terkait.
 
 Unduh atau gunakan ulang konten hanya jika kamu memiliki hak atau izin yang diperlukan.
+
+
+## Fectly quota & Premium UI update
+
+- Guest quota: 10,000 points per Jakarta calendar day; Foto HD generation costs 1,500.
+- Logged-in member quota: 20,000 points per Jakarta calendar day; Foto HD generation costs 2,000.
+- The floating quota indicator refreshes after login/logout and shows the remaining balance.
+- Join Premium panel displays Rp15,000, DANA `089504954192` (a.n. `azrinotdev`) and the Owner's Telegram contact for sending payment proof.
+- The project currently has only one image-generation action (`Foto HD` / `#hb1`), so quota deduction is attached to that action. Preset scanning/search and TikTok downloads are not charged.
+
+### Important implementation limitation
+
+This ZIP implements the quota counter and Premium payment-request interface in the browser using `localStorage`. It is a front-end prototype, **not tamper-proof**: users can clear or edit browser storage, and the current project has no persistent user database, secure server-side quota enforcement, payment webhook, or Owner approval endpoint. DANA personal-account payments therefore require manual verification; paying or opening Telegram does not automatically activate Premium. A database/auth backend and a merchant/payment provider integration are needed before this can be treated as production billing.

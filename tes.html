@@ -551,6 +551,33 @@ nav button[aria-selected=true] span.e{color:#111!important}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
 
 </style>
+
+<style id="fectly-membership-style">
+#fectlyQuota{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9998;background:#111;color:#fff;border:1px solid #444;border-radius:16px;padding:10px 13px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px #0003;font:600 12px/1.35 system-ui,-apple-system,sans-serif;cursor:pointer;max-width:calc(100vw - 28px);transition:transform .2s,border-color .2s}
+#fectlyQuota:hover{transform:translateY(-2px);border-color:#aaa}
+#fectlyQuota .fq-dot{width:8px;height:8px;border-radius:50%;background:#d6d6d6;box-shadow:0 0 0 0 #d6d6d688;animation:fqPulse 1.7s infinite;flex:none}
+#fectlyQuota .fq-copy{display:flex;flex-direction:column;gap:2px}
+#fectlyQuota .fq-copy small{color:#aaa;font-size:10px;font-weight:500}
+#fectlyQuota .fq-val{font-size:13px;font-variant-numeric:tabular-nums}
+#fectlyQuota .fq-prem{background:#fff;color:#111;border-radius:7px;padding:5px 8px;font-size:10px;white-space:nowrap}
+@keyframes fqPulse{0%{box-shadow:0 0 0 0 #d6d6d688}70%{box-shadow:0 0 0 7px #d6d6d600}100%{box-shadow:0 0 0 0 #d6d6d600}}
+#fectlyMemberModal{position:fixed;inset:0;z-index:10000;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,sans-serif}
+#fectlyMemberModal.show{display:flex}
+#fectlyMemberModal .fm-card{width:min(100%,390px);background:#111;color:#f5f5f5;border:1px solid #444;border-radius:20px;padding:21px;box-shadow:0 20px 80px #0008}
+#fectlyMemberModal h3{font-size:20px;margin:0 0 6px}
+#fectlyMemberModal p{color:#aaa;font-size:13px;line-height:1.55;margin:7px 0 15px}
+#fectlyMemberModal .fm-price{font-size:30px;font-weight:750;letter-spacing:-1px;margin:12px 0}
+#fectlyMemberModal .fm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1d1d1d;border:1px solid #333;padding:12px;border-radius:12px;margin:8px 0}
+#fectlyMemberModal .fm-row small{display:block;color:#999;font-size:11px;margin-bottom:3px}
+#fectlyMemberModal .fm-row b{font-size:15px;letter-spacing:.3px}
+#fectlyMemberModal button,#fectlyMemberModal a{border:1px solid #555;border-radius:10px;padding:10px 12px;background:#f5f5f5;color:#111;font-weight:700;font-size:12px;text-decoration:none;cursor:pointer}
+#fectlyMemberModal .fm-actions{display:flex;gap:8px;margin-top:14px}
+#fectlyMemberModal .fm-actions>*{flex:1;text-align:center}
+#fectlyMemberModal .fm-close{background:transparent;color:#fff;border-color:#444}
+#fectlyMemberModal .fm-note{font-size:11px;color:#888;margin-top:12px}
+@media(max-width:480px){#fectlyQuota{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:9px 11px}#fectlyMemberModal .fm-card{padding:18px}}
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -2822,5 +2849,105 @@ nav button[aria-selected=true] span.e{color:#111!important}
   $("#yr").textContent = new Date().getFullYear();
 })();
 </script>
+
+<script id="fectly-membership-script">
+(() => {
+  "use strict";
+  const KEY = "fectly_quota_v1";
+  const PREMIUM_KEY = "fectly_premium_active";
+  const DANA = "089504954192";
+  const OWNER = "azrinotdev";
+  const DAY_TZ = "Asia/Jakarta";
+  const $ = (sel) => document.querySelector(sel);
+  const read = (key, fallback) => { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (_) { return fallback; } };
+  const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} };
+  const dayKey = () => new Intl.DateTimeFormat("en-CA", {timeZone:DAY_TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const session = () => read("kz_session", null);
+  const isPremium = () => read(PREMIUM_KEY, false) === true;
+  const tier = () => {
+    if (isPremium()) return {name:"Premium",limit:Infinity,cost:0};
+    const s = session();
+    if (s && s.user && s.user.role && s.user.role !== "guest") return {name:"Member",limit:20000,cost:2000};
+    return {name:"Tamu",limit:10000,cost:1500};
+  };
+  let data = read(KEY, {});
+  function refreshDay(){
+    const day = dayKey();
+    if (data.day !== day) data = {day, used:0};
+    if (!Number.isFinite(data.used) || data.used < 0) data.used = 0;
+    write(KEY,data);
+  }
+  function remaining(){
+    refreshDay();
+    const t = tier();
+    return t.limit === Infinity ? Infinity : Math.max(0,t.limit-data.used);
+  }
+  function format(n){return n === Infinity ? "∞" : n.toLocaleString("id-ID");}
+  function render(){
+    refreshDay();
+    const t = tier(), rem = remaining(), el = $("#fectlyQuota");
+    if (!el) return;
+    el.querySelector(".fq-label").textContent = t.name === "Premium" ? "Premium aktif" : "Sisa kuota hari ini";
+    el.querySelector(".fq-val").textContent = format(rem);
+    el.querySelector(".fq-prem").textContent = t.name === "Premium" ? "FULL ACCESS" : "JOIN PREMIUM";
+    el.setAttribute("aria-label", t.name === "Premium" ? "Premium aktif, kuota tanpa batas" : "Sisa kuota " + format(rem));
+    el.querySelector(".fq-dot").style.background = rem === 0 ? "#888" : "#d6d6d6";
+  }
+  function openModal(){ $("#fectlyMemberModal").classList.add("show"); }
+  function closeModal(){ $("#fectlyMemberModal").classList.remove("show"); }
+  function consume(){
+    refreshDay();
+    const t = tier();
+    if (t.limit === Infinity) return true;
+    if (data.used + t.cost > t.limit) {
+      alert("Kuota harian kamu habis. Coba lagi besok atau Join Premium untuk akses tanpa batas.");
+      openModal();
+      return false;
+    }
+    data.used += t.cost;
+    write(KEY,data);
+    render();
+    return true;
+  }
+  function copyDANA(){
+    const text = DANA;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(()=>alert("Nomor DANA berhasil disalin.")).catch(()=>prompt("Salin nomor DANA:",text));
+    } else prompt("Salin nomor DANA:",text);
+  }
+  function mount(){
+    if ($("#fectlyQuota")) return;
+    const pill = document.createElement("button");
+    pill.id = "fectlyQuota"; pill.type = "button";
+    pill.innerHTML = '<i class="fq-dot"></i><span class="fq-copy"><small class="fq-label">Sisa kuota hari ini</small><b class="fq-val">10.000</b></span><span class="fq-prem">JOIN PREMIUM</span>';
+    pill.addEventListener("click",openModal);
+    document.body.appendChild(pill);
+    const modal = document.createElement("div");
+    modal.id = "fectlyMemberModal";
+    modal.innerHTML = '<div class="fm-card" role="dialog" aria-modal="true" aria-labelledby="fmTitle"><h3 id="fmTitle">Fectly Premium</h3><p>Akses penuh tanpa batas kuota. Pembayaran saat ini melalui DANA pribadi dan aktivasi dilakukan setelah bukti pembayaran diperiksa Owner.</p><div class="fm-price">Rp15.000</div><div class="fm-row"><span><small>Nomor DANA</small><b>089504954192</b></span><button type="button" id="fmCopy">SALIN</button></div><div class="fm-row"><span><small>Atas nama</small><b>azrinotdev</b></span><span style="font-size:11px;color:#aaa">DANA</span></div><div class="fm-actions"><a href="https://t.me/nobledevelopment" target="_blank" rel="noopener">Kirim bukti ke Owner</a><button type="button" class="fm-close" id="fmClose">Tutup</button></div><div class="fm-note">Jangan kirim PIN atau OTP. Premium belum aktif hanya dengan menekan tombol ini; tunggu konfirmasi Owner.</div></div>';
+    modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+    document.body.appendChild(modal);
+    $("#fmCopy").addEventListener("click",copyDANA);
+    $("#fmClose").addEventListener("click",closeModal);
+    render();
+    // Refresh tier after login/logout changes.
+    ["ntGuestBtn","authLogout","ntFormLogin","ntFormRegister"].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el) el.addEventListener("click",()=>setTimeout(render,250));
+    });
+    setInterval(render,5000);
+    // The only current image-generation action in this project is the Foto HD process.
+    // Capture phase checks/deducts before the existing handler starts.
+    document.addEventListener("click",e=>{
+      const btn=e.target && e.target.closest ? e.target.closest("#hb1") : null;
+      if(!btn || btn.disabled) return;
+      if(!consume()){e.preventDefault();e.stopImmediatePropagation();}
+    },true);
+    window.fectlyQuota = {refresh:render, remaining, isPremium};
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",mount,{once:true}); else mount();
+})();
+</script>
+
 </body>
 </html>
