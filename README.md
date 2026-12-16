@@ -38,3 +38,18 @@ Unduh atau gunakan ulang konten hanya jika kamu memiliki hak atau izin yang dipe
 ### Important implementation limitation
 
 This ZIP implements the quota counter and Premium payment-request interface in the browser using `localStorage`. It is a front-end prototype, **not tamper-proof**: users can clear or edit browser storage, and the current project has no persistent user database, secure server-side quota enforcement, payment webhook, or Owner approval endpoint. DANA personal-account payments therefore require manual verification; paying or opening Telegram does not automatically activate Premium. A database/auth backend and a merchant/payment provider integration are needed before this can be treated as production billing.
+
+
+## Owner Login (Fectly)
+
+Owner login is verified on the Netlify server. The owner password is **not** embedded in `index.html` or saved in browser localStorage.
+
+In Netlify: **Site configuration → Environment variables**, add:
+
+- `OWNER_USERNAME` = `azrinotdev`
+- `OWNER_PASSWORD` = set the owner password you want to use (use a unique password)
+- `SESSION_SECRET` = a long random secret (at least 32 characters)
+
+Save the variables and trigger a new deploy. Then sign in using the Owner username and the password you configured. Do not publish the password in GitHub or share it in screenshots.
+
+The current tool catalogue only marks existing integrations as available/preview. AI generation, background removal, upscaling, anime conversion, and advanced video/AI tools need their respective provider engines/API keys before they can honestly be marked active.
