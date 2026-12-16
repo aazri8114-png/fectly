@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>fectlyz Tools — Preset · Foto HD · Bypass HD · Download TikTok</title>
+<title>Fectly — All-in-One Creative Platform</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -550,6 +550,17 @@ nav button[aria-selected=true] span.e{color:#111!important}
 *{scrollbar-color:#555 #171717}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
 
+
+/* FECTLY STUDIO — monochrome workspace refresh */
+:root{--bg:#0b0b0c;--panel:#141416;--sunk:#202023;--ink:#f5f5f5;--ink2:#c4c4c7;--mut:#929297;--line:#303034;--edge:#414146;--grid:rgba(255,255,255,.035);--glow:rgba(255,255,255,.025);--acc:#e7e7e7;--acc-h:#fff;--acc-ink:#111;--accsoft:rgba(255,255,255,.09);--acct:#fff;--cy:#fff;--sup:rgba(255,255,255,.22);--ok:#d7d7d7;--okbg:#222;--okbr:#555;--bad:#eee;--badt:#eee;--badbg:#292929;--badbr:#555;color-scheme:dark}
+body::before{background-image:radial-gradient(ellipse 85% 55% at 18% 0%,rgba(255,255,255,.025),transparent 70%),radial-gradient(var(--grid) 1px,transparent 1px);background-size:100% 100%,28px 28px}
+.logo-mark{background:#171719;border-color:#3b3b40;box-shadow:none}
+.btn,.amf-act,.qchip,.tbtn,.authbtn{filter:grayscale(1)}
+.fectly-studio{margin:24px 0 8px;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.fs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}.fs-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700}.fs-head h2{font-size:25px;margin:4px 0}.fs-head p{margin:0;color:var(--mut);font-size:13px}.fs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fs-category{border:1px solid var(--line);border-radius:14px;padding:14px;background:#101012;margin-top:12px}.fs-cathead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.fs-cathead h3{font-size:16px;margin:0}.fs-cathead span{font-size:10px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}.fs-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fs-tool{display:flex;align-items:center;gap:10px;text-align:left;min-width:0;padding:11px;border:1px solid var(--line);border-radius:11px;background:#171719;color:var(--ink);cursor:pointer;transition:transform .18s,border-color .18s,background .18s}.fs-tool:hover{transform:translateY(-2px);border-color:#777;background:#202023}.fs-tool svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.fs-tool b{display:block;font-size:12px;line-height:1.3}.fs-tool small{display:block;color:var(--mut);font-size:10px;margin-top:3px}.fs-status{margin-left:auto;flex:none;font-size:9px!important;letter-spacing:.03em;color:#aaa!important}.fs-status.live{color:#eee!important}.fs-note{font-size:11px;color:var(--mut);margin:16px 0 0;line-height:1.5}.fs-tool:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(min-width:620px){.fs-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.fectly-studio{padding:26px}.fs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.fs-tools{grid-template-columns:1fr}.fs-head{display:block}}
+
 </style>
 
 <style id="fectly-membership-style">
@@ -587,7 +598,7 @@ nav button[aria-selected=true] span.e{color:#111!important}
   </div>
   <div>
     <h1 id="sn"><span class="t1">fectly</span> <span class="t2">Tools</span></h1>
-    <small>Preset · Foto HD · Bypass HD · Download TikTok · fectly Store</small>
+    <small>AI Studio · Video Studio · Social Tools · Preset Center</small>
   </div>
   <div class="hr">
     <button class="tbtn" id="themeBtn" type="button" aria-label="Ganti tema gelap atau terang" title="Ganti Tema">
@@ -611,8 +622,8 @@ nav button[aria-selected=true] span.e{color:#111!important}
 </div>
 <div class="hero">
   <div class="ruler-tc" aria-hidden="true"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span></div>
-  <b>Workspace Editor Alight Motion fectly</b>
-  <span>Lacak preset 5MB &amp; XML lintas platform, pertajam foto, optimasi upload HD, simpan video tanpa watermark, sampai order AM Premium.</span>
+  <b>All-in-One Creative Workspace</b>
+  <span>Create, edit, enhance, and manage your creative work in one simple workspace.</span>
   <div class="playhead" id="ph" role="slider" tabindex="0" aria-label="Geser untuk pindah fitur" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><i></i></div>
 </div>
 
@@ -852,6 +863,46 @@ nav button[aria-selected=true] span.e{color:#111!important}
       <span class="kz-larr" aria-hidden="true">↗</span>
     </a>
   </div>
+</section>
+
+<section class="fectly-studio" id="fectlyStudio">
+  <div class="fs-head"><div><div class="fs-kicker">Fectly workspace / 2026</div><h2>Explore all tools.</h2><p>Satu workspace untuk foto, video, sosial media, AI, dan preset.</p></div></div>
+  <div class="fs-category"><div class="fs-cathead"><h3>01 · AI Photo Studio</h3><span>Image tools</span></div><div class="fs-tools">
+    <button class="fs-tool" data-fs-tool="AI Image Generator"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 14 3-3 5 5M14 8h.01"/></svg><span><b>AI Image Generator</b><small>Generate from text prompt</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="Photo Enhancer HD" data-live="hd"><svg viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg><span><b>Photo Enhancer HD</b><small>Tingkatkan kualitas foto</small></span><em class="fs-status live">AVAILABLE</em></button>
+    <button class="fs-tool" data-fs-tool="Background Remover"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 4l16 16"/></svg><span><b>Background Remover</b><small>Hapus latar foto</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="Image Upscaler"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5M8 8h8v8H8z"/></svg><span><b>Image Upscaler</b><small>Perbesar resolusi gambar</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="Photo to Anime"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8 15c2.5 2 5.5 2 8 0"/></svg><span><b>Photo to Anime</b><small>Ubah foto jadi anime</small></span><em class="fs-status">COMING SOON</em></button>
+  </div></div>
+  <div class="fs-category"><div class="fs-cathead"><h3>02 · Video Studio</h3><span>Video tools</span></div><div class="fs-tools">
+    <button class="fs-tool" data-fs-tool="Video Compressor"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span><b>Video Compressor</b><small>Kompres ukuran video</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="Video to MP3"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg><span><b>Video to MP3</b><small>Ekstrak audio</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="Video Merger"><svg viewBox="0 0 24 24"><path d="M4 7h6v10H4zM14 7h6v10h-6zM10 12h4"/></svg><span><b>Video Merger</b><small>Gabungkan beberapa video</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="Video Cutter"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.2 8.2 12 12M14 6l-3 3M20 4 8.2 15.8"/></svg><span><b>Video Cutter</b><small>Potong bagian video</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="Auto Subtitle"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h6"/></svg><span><b>Auto Subtitle</b><small>Buat subtitle otomatis</small></span><em class="fs-status">COMING SOON</em></button>
+  </div></div>
+  <div class="fs-category"><div class="fs-cathead"><h3>03 · Social Media Tools</h3><span>Download</span></div><div class="fs-tools">
+    <button class="fs-tool" data-fs-tool="TikTok Downloader" data-live="dl"><svg viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 1 1-4-4M14 3c1 3 3 4 6 4"/></svg><span><b>TikTok Downloader</b><small>Unduh video TikTok</small></span><em class="fs-status live">AVAILABLE</em></button>
+    <button class="fs-tool" data-fs-tool="Instagram Downloader"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span><b>Instagram Downloader</b><small>Foto, reels, video</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="YouTube Downloader"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="5"/><path d="m10 9 5 3-5 3z"/></svg><span><b>YouTube Downloader</b><small>Unduh video YouTube</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="Facebook Downloader"><svg viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-4H14V7c0-1 .4-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8"/></svg><span><b>Facebook Downloader</b><small>Video publik Facebook</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="Pinterest Downloader"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 20 2-7m0 0c-2-4 4-6 5-3 1 3-2 6-5 3Z"/></svg><span><b>Pinterest Downloader</b><small>Unduh media Pinterest</small></span><em class="fs-status">COMING SOON</em></button>
+  </div></div>
+  <div class="fs-category"><div class="fs-cathead"><h3>04 · AI Assistant</h3><span>AI writing</span></div><div class="fs-tools">
+    <button class="fs-tool" data-fs-tool="AI Chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/></svg><span><b>AI Chat</b><small>Asisten percakapan</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="AI Caption Generator"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h12M4 15h16M4 20h8"/></svg><span><b>AI Caption Generator</b><small>Tulis caption konten</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="AI Hashtag Generator"><svg viewBox="0 0 24 24"><path d="M9 3 7 21M17 3l-2 18M4 9h17M3 15h17"/></svg><span><b>AI Hashtag Generator</b><small>Rekomendasi hashtag</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="AI Bio Generator"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3-7 8-7s8 3 8 7"/></svg><span><b>AI Bio Generator</b><small>Buat bio profil</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="AI Text Rewriter"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 4 4 7l3 3M20 17H4m13-3 3 3-3 3"/></svg><span><b>AI Text Rewriter</b><small>Tulis ulang teks</small></span><em class="fs-status">COMING SOON</em></button>
+  </div></div>
+  <div class="fs-category"><div class="fs-cathead"><h3>05 · Preset Center</h3><span>Community</span></div><div class="fs-tools">
+    <button class="fs-tool" data-fs-tool="CapCut Presets" data-live="preset"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M8 4v6m8-1v6m-5-1v6"/></svg><span><b>CapCut Presets</b><small>Koleksi template CapCut</small></span><em class="fs-status live">PREVIEW</em></button>
+    <button class="fs-tool" data-fs-tool="Alight Motion Presets" data-live="preset"><svg viewBox="0 0 24 24"><path d="m5 19 7-14 7 14M8 13h8"/></svg><span><b>Alight Motion Presets</b><small>Preset AM &amp; XML</small></span><em class="fs-status live">AVAILABLE</em></button>
+    <button class="fs-tool" data-fs-tool="TikTok Templates" data-live="preset"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 6h6M9 18h6"/></svg><span><b>TikTok Templates</b><small>Template video pendek</small></span><em class="fs-status live">PREVIEW</em></button>
+    <button class="fs-tool" data-fs-tool="Upload preset buatan pengguna"><svg viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 17v3h16v-3"/></svg><span><b>Upload User Preset</b><small>Bagikan preset buatanmu</small></span><em class="fs-status">COMING SOON</em></button>
+    <button class="fs-tool" data-fs-tool="Preview sebelum digunakan" data-live="preset"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span><b>Preset Preview</b><small>Lihat sebelum digunakan</small></span><em class="fs-status live">PREVIEW</em></button>
+  </div></div>
+  <p class="fs-note">Fitur berstatus Coming Soon belum terhubung ke engine/API. Fitur yang tersedia akan membuka tool lama Fectly. Beberapa preset masih menggunakan koleksi dan pencarian yang sudah ada.</p>
 </section>
 
 <footer>
@@ -2847,6 +2898,18 @@ nav button[aria-selected=true] span.e{color:#111!important}
   window.__copy = copyText;
   renderRecentPresetChips();
   $("#yr").textContent = new Date().getFullYear();
+})();
+</script>
+
+
+<script id="fectly-studio-navigation">
+(() => {
+ const root=document.getElementById('fectlyStudio'); if(!root) return;
+ const tabs={preset:0,hd:1,vhd:2,dl:3,shop:4};
+ root.addEventListener('click',e=>{const b=e.target.closest('[data-fs-tool]');if(!b)return;const name=b.dataset.fsTool;const live=b.dataset.live;
+   if(live && tabs[live]!==undefined){const tab=document.querySelector(`nav [data-t="${live}"]`);if(tab){tab.click();document.querySelector('.wrap').scrollIntoView({behavior:'smooth',block:'start'});}return;}
+   const modal=document.getElementById('modal');if(modal){modal.innerHTML=`<div class="ov" id="ov"><div class="dialog" role="dialog" aria-modal="true"><div class="mh"><b>${name}</b><button type="button" class="x" id="fsModalClose" aria-label="Tutup">×</button></div><div class="mb"><p style="margin:0 0 12px;color:var(--ink2)">Fitur <b>${name}</b> sedang disiapkan dan belum tersedia untuk digunakan.</p><span class="badge">COMING SOON</span><p class="small" style="margin-top:14px">Kami akan mengaktifkannya setelah engine/API dan prosesnya siap. Tidak ada kuota yang dipotong.</p></div></div></div>`;const close=()=>modal.innerHTML='';document.getElementById('fsModalClose')?.addEventListener('click',close);document.getElementById('ov')?.addEventListener('click',ev=>{if(ev.target.id==='ov')close();});}
+ });
 })();
 </script>
 
