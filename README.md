@@ -6,7 +6,6 @@ Paket ini membawa `index.html` dan backend Netlify Functions untuk mengaktifkan 
 - `GET /api/search?q=...&src=tiktok` — mencari video TikTok untuk kata kunci.
 - `POST /api/tiktok` — mengambil URL video tanpa watermark kualitas tinggi, gambar slide, dan audio.
 
-Redirect Netlify hanya dipasang untuk tiga endpoint di atas; endpoint lama lain seperti `/api/hd`, `/api/auth`, dan `/api/info` tidak ditimpa.
 
 ## Deploy di Netlify
 
@@ -40,14 +39,11 @@ Unduh atau gunakan ulang konten hanya jika kamu memiliki hak atau izin yang dipe
 This ZIP implements the quota counter and Premium payment-request interface in the browser using `localStorage`. It is a front-end prototype, **not tamper-proof**: users can clear or edit browser storage, and the current project has no persistent user database, secure server-side quota enforcement, payment webhook, or Owner approval endpoint. DANA personal-account payments therefore require manual verification; paying or opening Telegram does not automatically activate Premium. A database/auth backend and a merchant/payment provider integration are needed before this can be treated as production billing.
 
 
-## Owner Login (Fectly)
 
-Owner login is verified on the Netlify server. The owner password is **not** embedded in `index.html` or saved in browser localStorage.
 
 In Netlify: **Site configuration → Environment variables**, add:
 
 - `OWNER_USERNAME` = `azrinotdev`
-- `OWNER_PASSWORD` = set the owner password you want to use (use a unique password)
 - `SESSION_SECRET` = a long random secret (at least 32 characters)
 
 Save the variables and trigger a new deploy. Then sign in using the Owner username and the password you configured. Do not publish the password in GitHub or share it in screenshots.
@@ -64,3 +60,7 @@ The current tool catalogue only marks existing integrations as available/preview
 - Endpoint membatasi host sumber ke `templateviral.web.id`, membatasi hasil maksimal 60, dan memberi timeout untuk permintaan eksternal.
 
 Catatan: Template Viral dapat mengubah struktur HTML atau membatasi akses otomatis. Jika itu terjadi, endpoint mengembalikan pesan error dan pengguna tetap dapat membuka situs sumber langsung. Hasil/preview bergantung pada data publik yang benar-benar disediakan situs.
+
+
+## Akses Fectly
+Fectly berjalan tanpa sistem akun: tidak ada login, register, akses Owner, atau membership/premium. Pengunjung langsung dapat menggunakan website. Template Viral tetap tersedia melalui endpoint `/api/templateviral`.
