@@ -53,3 +53,14 @@ In Netlify: **Site configuration → Environment variables**, add:
 Save the variables and trigger a new deploy. Then sign in using the Owner username and the password you configured. Do not publish the password in GitHub or share it in screenshots.
 
 The current tool catalogue only marks existing integrations as available/preview. AI generation, background removal, upscaling, anime conversion, and advanced video/AI tools need their respective provider engines/API keys before they can honestly be marked active.
+
+
+## Template Viral Scraper (Preset Center)
+
+- Tambah mode **Template Viral** pada tab Preset.
+- `GET /api/templateviral?q=...&category=all|capcut|alight-motion&limit=40` mengambil katalog publik dari `https://templateviral.web.id/id`.
+- Hasil menampilkan judul, kategori, deskripsi (jika tersedia), tautan detail, dan gambar/preview jika metadata sumber menyediakannya.
+- Scraper menggunakan `fetch` bawaan Node.js pada Netlify Function; tidak memerlukan Axios, Cheerio, Puppeteer, atau API key tambahan.
+- Endpoint membatasi host sumber ke `templateviral.web.id`, membatasi hasil maksimal 60, dan memberi timeout untuk permintaan eksternal.
+
+Catatan: Template Viral dapat mengubah struktur HTML atau membatasi akses otomatis. Jika itu terjadi, endpoint mengembalikan pesan error dan pengguna tetap dapat membuka situs sumber langsung. Hasil/preview bergantung pada data publik yang benar-benar disediakan situs.

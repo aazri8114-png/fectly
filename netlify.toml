@@ -27,7 +27,7 @@
   force = true
 
 [[redirects]]
-  from = "/api/ai"
-  to = "/.netlify/functions/ai"
+  from = "/api/templateviral"
+  to = "/.netlify/functions/templateviral"
   status = 200
   force = true
