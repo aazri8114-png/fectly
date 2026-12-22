@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080808"><title>Fectly — JJ Video Maker</title>
+<style>
+:root{color-scheme:dark;--bg:#08080a;--panel:#121216;--line:#2a2a31;--muted:#8d8d98;--lime:#d9ff3f}*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:#f5f5f5;font:15px/1.5 Inter,system-ui,sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+.wrap{width:min(980px,100%);margin:auto;padding:20px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}.brand{font-size:22px;font-weight:850;letter-spacing:-1px}.tag{font-size:11px;color:#aaa;border:1px solid var(--line);padding:5px 10px;border-radius:30px}
+.hero{padding:28px 0 16px}.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.05;letter-spacing:-2px}.hero p{color:var(--muted);margin-top:10px;max-width:520px}
+.searchrow{display:flex;gap:8px;margin:14px 0}.field{flex:1;background:#0b0b0d;border:1px solid #333;border-radius:11px;padding:12px;outline:none}.btn{background:#eee;color:#111;border-radius:11px;padding:11px 16px;font-weight:750}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.chip{background:#151518;border:1px solid #333;color:#aaa;border-radius:30px;padding:7px 12px;font-size:12px}.chip.active{background:#eee;color:#111}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.th{aspect-ratio:9/12;background:linear-gradient(160deg,#2b2350,#0e0e12);display:grid;place-items:center;overflow:hidden;color:#777;font-weight:800;position:relative}.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ci{padding:10px}.ct{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cm{font-size:11px;color:#888;margin:3px 0 9px}.use{width:100%;background:var(--lime);color:#111;border-radius:10px;padding:9px;font-weight:800;font-size:13px}
+.empty{grid-column:1/-1;text-align:center;color:#888;border:1px dashed #333;border-radius:12px;padding:20px;font-size:13px}.status{font-size:12px;color:#999;margin-top:10px}.foot{text-align:center;color:#666;font-size:11px;padding:28px 0}
+/* editor */
+#ed{position:fixed;inset:0;background:var(--bg);display:none;z-index:50}#ed.on{display:block}.edi{width:min(520px,100%);height:100%;margin:auto;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.eb{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 14px 10px}.eb button.x{font-size:22px;color:#bbb;padding:0 6px}.eb b{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exp{background:var(--lime);color:#111;font-weight:800;border-radius:12px;padding:10px 18px}
+.stage{flex:1;min-height:0;padding:6px 20px;display:flex;justify-content:center}#cv{height:100%;max-width:100%;aspect-ratio:9/16;border-radius:14px;border:1px solid #222;background:#000;object-fit:contain}
+.bar{height:3px;background:#26262c;margin-top:8px;cursor:pointer;position:relative;padding:8px 0;background-clip:content-box}#pr{height:3px;background:#fff;width:0;position:absolute;left:0;top:8px}
+.ctl{display:flex;align-items:center;justify-content:space-between;padding:10px 20px}.ctl span{font:600 15px ui-monospace,monospace}.ctl small{color:#777}#pp{font-size:24px;width:44px;height:44px}#vo{font-size:20px;width:44px;height:44px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:6px 16px 16px}.sl{flex:none;width:96px;height:96px;border-radius:12px;background:#17171b center/cover;border:1px solid #333;position:relative}.sl b{position:absolute;left:8px;top:5px;font-size:12px;text-shadow:0 1px 3px #000}.sl i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;background:#000a;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:14px}.sl.em{border-style:dashed}.sl.ad{border-style:dashed;color:#aaa;font-size:12px;display:grid;place-items:center}
+#ov{position:fixed;inset:0;background:#000d;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px;text-align:center}#ov.on{display:flex}#ov video{max-height:62vh;max-width:90%;border-radius:12px;background:#000}.pb{width:min(300px,80%);height:6px;background:#333;border-radius:9px;overflow:hidden}#xb{height:100%;width:0;background:var(--lime)}
+#ts{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#000d;padding:9px 16px;border-radius:20px;font-size:13px;z-index:70;display:none}
+</style></head><body>
+<main class="wrap"><header class="top"><div class="brand">fectly<span style="color:#888">.</span></div><div class="tag">JJ VIDEO MAKER</div></header>
+<section class="hero"><h1>Pilih template,<br>tambah foto, jadi.</h1><p>Klik “Gunakan template” dan langsung masuk ke editor. Isi foto, lihat preview, lalu Export.</p></section>
+<div class="searchrow"><input id="q" class="field" placeholder="Cari template JJ..."><button id="s" class="btn">Cari</button></div>
+<div class="filters"><button class="chip active" data-c="all">Semua</button><button class="chip" data-c="capcut">CapCut</button><button class="chip" data-c="alight-motion">Alight Motion</button><button class="chip" data-c="general">Lainnya</button></div>
+<div id="tp" class="grid"></div><div id="st" class="status"></div><footer class="foot">Fectly · JJ Video Maker</footer></main>
+<div id="ed"><div class="edi"><div class="eb"><button class="x" id="cl">✕</button><b id="et"></b><button class="exp" id="ex">Export</button></div>
+<div class="stage"><canvas id="cv" width="540" height="960"></canvas></div><div class="bar" id="br"><i id="pr"></i></div>
+<div class="ctl"><span id="tm">00:00 · 00:17</span><button id="pp">▶</button><button id="vo">🔊</button></div><div class="strip" id="sp"></div></div></div>
+<div id="ov"></div><div id="ts"></div><input type="file" id="pf" accept="image/*" multiple hidden><input type="file" id="pa" accept="audio/*" hidden>
+<script>
+(()=>{'use strict';const $=s=>document.querySelector(s),esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DUR=17,fm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+const STY={loop:{bpm:128,tilt:5,punch:.1,ghost:.45,flash:.1},glitch:{bpm:140,tilt:3,punch:.14,ghost:.55,flash:.3,glitch:1},soft:{bpm:100,tilt:2,punch:.05,ghost:.25,flash:0,soft:1},cine:{bpm:90,tilt:0,punch:.04,ghost:0,flash:0,bars:1}};
+const BUILT=[{id:'b1',title:'JJ Loop 3 Foto',category:'bawaan',style:'loop',slots:3},{id:'b2',title:'JJ Glitch Kane',category:'bawaan',style:'glitch',slots:3},{id:'b3',title:'JJ Soft Spoken',category:'bawaan',style:'soft',slots:3},{id:'b4',title:'Cinematic Slow',category:'bawaan',style:'cine',slots:3}];
+const styleOf=t=>t.style||(/glitch|vhs|kane|parah/i.test(t.title)?'glitch':/soft|slow|dream/i.test(t.title)?'soft':/cine|aesthetic/i.test(t.title)?'cine':'loop');
+let cat='all',items=[];
+async function load(){const box=$('#tp');$('#st').textContent='Mengambil template...';let net=[];
+ try{const p=new URLSearchParams({q:$('#q').value.trim(),category:cat,limit:'36',details:'true'}),r=await fetch('/api/templateviral?'+p),d=await r.json();if(!d.ok)throw 0;net=d.templates||[];$('#st').textContent=net.length+' template dari Template Viral.'}catch(e){$('#st').textContent='Katalog online tidak tersedia (normal di localhost). Template bawaan tetap bisa dipakai.'}
+ const q=$('#q').value.trim().toLowerCase();const bi=BUILT.filter(b=>(cat=='all'||cat=='general')&&(!q||b.title.toLowerCase().includes(q)));items=[...bi,...net];
+ box.innerHTML=items.length?items.map((t,i)=>`<article class="card"><div class="th">${t.coverUrl?`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(t.coverUrl)}" alt="" onerror="this.remove()">`:''}<span>JJ</span></div><div class="ci"><div class="ct">${esc(t.title)}</div><div class="cm">${esc(t.category||'general')}</div><button class="use" data-i="${i}">Gunakan template</button></div></article>`).join(''):'<div class="empty">Template tidak ditemukan.</div>';
+ box.querySelectorAll('.use').forEach(b=>b.onclick=()=>openEd(items[+b.dataset.i]))}
+$('#s').onclick=load;$('#q').onkeydown=e=>e.key=='Enter'&&load();document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('active',x==b));load()});
+/* ===== EDITOR ===== */
+const ed=$('#ed'),cv=$('#cv'),g=cv.getContext('2d');let T=null,S=null,slots=[],t=0,playing=false,last=0,ex=null,audio=null,muted=false,ac=null,pick=0;
+const rnd=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+function toast(m){const e=$('#ts');e.textContent=m;e.style.display='block';clearTimeout(toast.k);toast.k=setTimeout(()=>e.style.display='none',2400)}
+function openEd(tpl){T=tpl;S=STY[styleOf(tpl)];const m=(tpl.title.match(/(\d+)\s*(foto|klip|video)/i)||[])[1],n=tpl.slots||Math.min(12,Math.max(1,+m||3));slots=Array.from({length:n},()=>null);t=0;playing=false;audio=null;muted=false;$('#vo').textContent='🔊';$('#et').textContent=tpl.title;ed.classList.add('on');document.body.style.overflow='hidden';play(false);strip()}
+function closeEd(){play(false);ed.classList.remove('on');document.body.style.overflow=''}
+function play(v){playing=v;$('#pp').textContent=v?'❚❚':'▶';if(audio){if(v&&!muted)audio.play().catch(()=>{});else audio.pause()}}
+$('#pp').onclick=()=>{if(!slots.some(Boolean))return toast('Tambahkan foto dulu');play(!playing)};$('#cl').onclick=closeEd;
+$('#vo').onclick=()=>{if(!audio)return $('#pa').click();muted=!muted;audio.muted=muted;$('#vo').textContent=muted?'🔇':'🔊';if(playing&&!muted)audio.play().catch(()=>{})};
+$('#pa').onchange=e=>{const f=e.target.files[0];if(!f)return;audio=new Audio(URL.createObjectURL(f));audio.loop=true;muted=false;$('#vo').textContent='🔊';if(playing)audio.play().catch(()=>{});toast('Musik ditambahkan')};
+$('#br').onpointerdown=e=>{const r=$('#br').getBoundingClientRect();t=Math.max(0,Math.min(DUR-.01,(e.clientX-r.left)/r.width*DUR));if(audio&&audio.duration)audio.currentTime=t%audio.duration};
+const cover=(c,im,w,h)=>{const r=Math.max(w/im.width,h/im.height),iw=im.width*r,ih=im.height*r;c.drawImage(im,(w-iw)/2,(h-ih)/2,iw,ih)};
+const mk=f=>new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const b=document.createElement('canvas');b.width=54;b.height=96;cover(b.getContext('2d'),im,54,96);res({u,im,b})};im.onerror=rej;im.src=u});
+async function fill(i,files){files=[...files].filter(f=>f.type.startsWith('image/'));let k=0;for(const f of files){let idx=i;if(k>0){idx=slots.findIndex((s,j)=>j>i&&!s);if(idx<0){if(slots.length>=30)break;slots.push(null);idx=slots.length-1}}try{slots[idx]=await mk(f)}catch(e){}k++;strip()}if(slots.some(Boolean)&&!playing)play(true)}
+function strip(){const sp=$('#sp');sp.innerHTML=slots.map((s,i)=>`<button class="sl ${s?'':'em'}" data-i="${i}" style="${s?`background-image:url(${s.u})`:''}"><b>${i+1}</b><i>${s?'✎':'＋'}</i></button>`).join('')+'<button class="sl ad" id="ad">＋ Slot</button><button class="sl ad" id="mu">♪ Musik</button>';
+ sp.querySelectorAll('.sl[data-i]').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;$('#pf').value='';$('#pf').click()});$('#ad').onclick=()=>{if(slots.length<30){slots.push(null);strip()}};$('#mu').onclick=()=>$('#pa').click()}
+$('#pf').onchange=e=>fill(pick,e.target.files);
+/* render */
+function fg(o,n,kk,p,a,W,H,ox){const r=rnd(n),ang=(r-.5)*2*S.tilt*Math.PI/180,sc=1+S.punch*kk+p*.03,k=Math.min(W*.86/o.im.width,H*.78/o.im.height),w=o.im.width*k,h=o.im.height*k;
+ g.save();g.globalAlpha=a;g.translate(W/2+ox+(rnd(n+7)-.5)*W*.035*kk,H/2+(rnd(n+3)-.5)*H*.02*kk);g.rotate(ang);g.scale(sc,sc);g.beginPath();g.roundRect?g.roundRect(-w/2,-h/2,w,h,18):g.rect(-w/2,-h/2,w,h);g.clip();g.drawImage(o.im,-w/2,-h/2,w,h);g.restore()}
+function render(){const W=cv.width,H=cv.height,P=slots.filter(Boolean);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';g.fillStyle='#050507';g.fillRect(0,0,W,H);
+ if(!P.length){const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#241a4a');gr.addColorStop(1,'#0a0a0e');g.fillStyle=gr;g.fillRect(0,0,W,H);g.fillStyle='#bbb';g.textAlign='center';g.font=`600 ${W*.05}px system-ui`;g.fillText('Tambahkan foto di bawah',W/2,H/2);return}
+ const bt=60/S.bpm,bi=t/bt,n=Math.floor(bi),p=bi-n,kk=Math.exp(-p*5.5),cur=P[n%P.length],prev=P[(n+P.length-1)%P.length];
+ g.globalAlpha=.6;g.drawImage(cur.b,-W*.1,-H*.1,W*1.2,H*1.2);g.globalAlpha=1;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,0,W,H);
+ if(S.soft)g.filter='brightness(1.08) contrast(.95)';
+ if(S.ghost&&P.length>1)fg(prev,n-1,0,1,S.ghost*.6*(1-p),W,H,-W*.05*(1-p));
+ if(S.ghost&&kk>.1){g.filter='hue-rotate(-60deg) saturate(3)';fg(cur,n,kk,p,S.ghost*kk,W,H,-W*.035*kk);g.filter='hue-rotate(80deg) saturate(3)';fg(cur,n,kk,p,S.ghost*kk,W,H,W*.035*kk);g.filter=S.soft?'brightness(1.08) contrast(.95)':'none'}
+ fg(cur,n,kk,p,1,W,H,0);g.filter='none';
+ if(S.glitch&&kk>.3)for(let i=0;i<4;i++){const sy=Math.random()*H*.9,sh=H*.05;g.drawImage(cv,0,sy,W,sh,(Math.random()-.5)*W*.12,sy,W,sh)}
+ if(S.flash){g.fillStyle=`rgba(255,255,255,${S.flash*kk})`;g.fillRect(0,0,W,H)}
+ const v=g.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.7);v.addColorStop(0,'#0000');v.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=v;g.fillRect(0,0,W,H);
+ if(S.bars){g.fillStyle='#000';g.fillRect(0,0,W,H*.1);g.fillRect(0,H*.9,W,H*.1)}
+ const f=Math.min(1,t/.4,(DUR-t)/.4);if(f<1){g.fillStyle=`rgba(0,0,0,${1-Math.max(0,f)})`;g.fillRect(0,0,W,H)}}
+function tick(ts){requestAnimationFrame(tick);if(!ed.classList.contains('on'))return;const dt=Math.min(.1,(ts-last)/1000);last=ts;
+ if(ex){t=(performance.now()-ex.t0)/1000;if(t>=DUR){t=DUR-.001;render();const d=ex.done;ex=null;d();return}$('#xb').style.width=t/DUR*100+'%';$('#xt').textContent='Merender '+Math.round(t/DUR*100)+'%'}
+ else if(playing){t+=dt;if(t>=DUR){t=0;if(audio)audio.currentTime=0}}
+ render();$('#tm').textContent=fm(t)+' · '+fm(DUR);$('#pr').style.width=t/DUR*100+'%'}
+/* export */
+$('#ex').onclick=async()=>{if(!slots.some(Boolean))return toast('Tambahkan foto dulu');const ov=$('#ov');const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));if(!mime)return toast('Browser belum mendukung perekaman video. Pakai Chrome.');
+ play(false);cv.width=720;cv.height=1280;const st=cv.captureStream(30);
+ if(audio&&!muted){try{ac=ac||new AudioContext();if(!audio._n){audio._n=ac.createMediaElementSource(audio);audio._n.connect(ac.destination)}const d=ac.createMediaStreamDestination();audio._n.connect(d);d.stream.getAudioTracks().forEach(k=>st.addTrack(k));audio.currentTime=0;await audio.play()}catch(e){}}
+ const ch=[],rc=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:6e6});rc.ondataavailable=e=>e.data.size&&ch.push(e.data);const stopped=new Promise(r=>rc.onstop=r);
+ ov.innerHTML='<b id="xt">Merender 0%</b><div class="pb"><div id="xb"></div></div><small style="color:#999">Jangan tutup atau pindah halaman</small>';ov.classList.add('on');
+ rc.start();await new Promise(res=>ex={t0:performance.now(),done:res});rc.stop();await stopped;if(audio)audio.pause();cv.width=540;cv.height=960;t=0;
+ const url=URL.createObjectURL(new Blob(ch,{type:'video/webm'})),nm=(T.title||'fectly').replace(/[^\w]+/g,'-').toLowerCase();
+ ov.innerHTML=`<video src="${url}" controls playsinline autoplay loop></video><a class="btn" href="${url}" download="${nm}.webm" style="text-decoration:none">Download video</a><button class="chip" id="oc">Tutup</button>`;$('#oc').onclick=()=>ov.classList.remove('on')};
+load();requestAnimationFrame(tick);})();
+</script></body></html>
