@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080808"><title>Fectly — JJ Video Maker</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#09090a"><title>Fectly — Template Video Viral</title>
 <style>
 :root{color-scheme:dark;--bg:#08080a;--panel:#121216;--line:#2a2a31;--muted:#8d8d98;--lime:#d9ff3f}*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:#f5f5f5;font:15px/1.5 Inter,system-ui,sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
@@ -20,29 +20,44 @@ body{background:var(--bg);color:#f5f5f5;font:15px/1.5 Inter,system-ui,sans-serif
 .strip{display:flex;gap:10px;overflow-x:auto;padding:6px 16px 16px}.sl{flex:none;width:96px;height:96px;border-radius:12px;background:#17171b center/cover;border:1px solid #333;position:relative}.sl b{position:absolute;left:8px;top:5px;font-size:12px;text-shadow:0 1px 3px #000}.sl i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;background:#000a;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:14px}.sl.em{border-style:dashed}.sl.ad{border-style:dashed;color:#aaa;font-size:12px;display:grid;place-items:center}
 #ov{position:fixed;inset:0;background:#000d;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px;text-align:center}#ov.on{display:flex}#ov video{max-height:62vh;max-width:90%;border-radius:12px;background:#000}.pb{width:min(300px,80%);height:6px;background:#333;border-radius:9px;overflow:hidden}#xb{height:100%;width:0;background:var(--lime)}
 #ts{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#000d;padding:9px 16px;border-radius:20px;font-size:13px;z-index:70;display:none}
+
+.nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0}.nav a{flex:none;color:#aaa;text-decoration:none;padding:8px 14px;border-radius:30px;border:1px solid var(--line);font-size:13px}.nav a.on{background:#eee;color:#111;border-color:#eee}
+a.card{display:block;color:inherit;text-decoration:none}.use{display:block;text-align:center}.bd{position:absolute;top:8px;left:8px;z-index:1;background:#000a;font-size:10px;padding:3px 9px;border-radius:20px;color:#fff}
+.paste{display:flex;gap:8px;margin:16px 0 6px}.res{font-size:13px;color:#bbb;word-break:break-all;margin:8px 0;line-height:1.7}.res a{color:var(--lime)}
+.pg h2{font-size:22px;margin:18px 0 10px}.pg ol{padding-left:20px;color:#bbb}.pg li{margin:8px 0}.dv{text-align:center;margin-top:14px}.dv .bn{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px}.dv .av{width:92px;height:92px;border-radius:50%;object-fit:cover;border:4px solid var(--bg);margin-top:-46px}
+.ln{display:flex;justify-content:space-between;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:10px;color:#fff;text-decoration:none}
 </style></head><body>
-<main class="wrap"><header class="top"><div class="brand">fectly<span style="color:#888">.</span></div><div class="tag">JJ VIDEO MAKER</div></header>
-<section class="hero"><h1>Pilih template,<br>tambah foto, jadi.</h1><p>Klik “Gunakan template” dan langsung masuk ke editor. Isi foto, lihat preview, lalu Export.</p></section>
-<div class="searchrow"><input id="q" class="field" placeholder="Cari template JJ..."><button id="s" class="btn">Cari</button></div>
-<div class="filters"><button class="chip active" data-c="all">Semua</button><button class="chip" data-c="capcut">CapCut</button><button class="chip" data-c="alight-motion">Alight Motion</button><button class="chip" data-c="general">Lainnya</button></div>
-<div id="tp" class="grid"></div><div id="st" class="status"></div><footer class="foot">Fectly · JJ Video Maker</footer></main>
+<main class="wrap"><header class="top"><a class="brand" href="#/" style="color:#fff;text-decoration:none">fectly<span style="color:#888">.</span></a><div class="tag">TEMPLATE VIRAL</div></header>
+<nav class="nav" id="nv"><a data-p="home" href="#/">Semua Template</a><a data-p="alight-motion" href="#/alight-motion">Alight Motion</a><a data-p="capcut" href="#/capcut">CapCut</a><a data-p="how" href="#/how">Cara Kerja</a><a data-p="contact" href="#/contact">Kontak</a></nav>
+<div id="pg" class="pg"></div><footer class="foot">© Fectly · dikembangkan oleh azrinotdev</footer></main>
 <div id="ed"><div class="edi"><div class="eb"><button class="x" id="cl">✕</button><b id="et"></b><button class="exp" id="ex">Export</button></div>
 <div class="stage"><canvas id="cv" width="540" height="960"></canvas></div><div class="bar" id="br"><i id="pr"></i></div>
 <div class="ctl"><span id="tm">00:00 · 00:17</span><button id="pp">▶</button><button id="vo">🔊</button></div><div class="strip" id="sp"></div></div></div>
 <div id="ov"></div><div id="ts"></div><input type="file" id="pf" accept="image/*" multiple hidden><input type="file" id="pa" accept="audio/*" hidden>
 <script>
-(()=>{'use strict';const $=s=>document.querySelector(s),esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+(()=>{'use strict';const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DUR=17,fm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
 const STY={loop:{bpm:128,tilt:5,punch:.1,ghost:.45,flash:.1},glitch:{bpm:140,tilt:3,punch:.14,ghost:.55,flash:.3,glitch:1},soft:{bpm:100,tilt:2,punch:.05,ghost:.25,flash:0,soft:1},cine:{bpm:90,tilt:0,punch:.04,ghost:0,flash:0,bars:1}};
 const BUILT=[{id:'b1',title:'JJ Loop 3 Foto',category:'bawaan',style:'loop',slots:3},{id:'b2',title:'JJ Glitch Kane',category:'bawaan',style:'glitch',slots:3},{id:'b3',title:'JJ Soft Spoken',category:'bawaan',style:'soft',slots:3},{id:'b4',title:'Cinematic Slow',category:'bawaan',style:'cine',slots:3}];
 const styleOf=t=>t.style||(/glitch|vhs|kane|parah/i.test(t.title)?'glitch':/soft|slow|dream/i.test(t.title)?'soft':/cine|aesthetic/i.test(t.title)?'cine':'loop');
-let cat='all',items=[];
-async function load(){const box=$('#tp');$('#st').textContent='Mengambil template...';let net=[];
- try{const p=new URLSearchParams({q:$('#q').value.trim(),category:cat,limit:'36',details:'true'}),r=await fetch('/api/templateviral?'+p),d=await r.json();if(!d.ok)throw 0;net=d.templates||[];$('#st').textContent=net.length+' template dari Template Viral.'}catch(e){$('#st').textContent='Katalog online tidak tersedia (normal di localhost). Template bawaan tetap bisa dipakai.'}
- const q=$('#q').value.trim().toLowerCase();const bi=BUILT.filter(b=>(cat=='all'||cat=='general')&&(!q||b.title.toLowerCase().includes(q)));items=[...bi,...net];
- box.innerHTML=items.length?items.map((t,i)=>`<article class="card"><div class="th">${t.coverUrl?`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(t.coverUrl)}" alt="" onerror="this.remove()">`:''}<span>JJ</span></div><div class="ci"><div class="ct">${esc(t.title)}</div><div class="cm">${esc(t.category||'general')}</div><button class="use" data-i="${i}">Gunakan template</button></div></article>`).join(''):'<div class="empty">Template tidak ditemukan.</div>';
- box.querySelectorAll('.use').forEach(b=>b.onclick=()=>openEd(items[+b.dataset.i]))}
-$('#s').onclick=load;$('#q').onkeydown=e=>e.key=='Enter'&&load();document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('active',x==b));load()});
+let items=[...BUILT],pg='home',q='';
+const LBL={'alight-motion':'Alight Motion',capcut:'CapCut',general:'Template',bawaan:'Bawaan'};
+async function fetchItems(){try{const r=await fetch('/api/templateviral?limit=60&details=true'),d=await r.json();if(!d.ok)throw 0;items=[...BUILT,...(d.templates||[])]}catch(e){}if(!ed.classList.contains('on'))pageR()}
+function grid(cat){const l=items.filter(t=>(cat=='all'||t.category==cat||t.category=='bawaan')&&(!q||String(t.title).toLowerCase().includes(q)));
+ return l.length?l.map(t=>`<a class="card" href="#/t/${encodeURIComponent(t.id)}"><div class="th"><span class="bd">${esc(LBL[t.category]||t.category)}</span>${t.coverUrl?`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(t.coverUrl)}" alt="" onerror="this.remove()">`:''}<span>JJ</span></div><div class="ci"><div class="ct">${esc(t.title)}</div><span class="use">Gunakan template</span></div></a>`).join(''):'<div class="empty">Template tidak ditemukan.</div>'}
+function pageR(){const v=$('#pg');document.querySelectorAll('#nv a').forEach(a=>a.classList.toggle('on',a.dataset.p==pg));
+ if(pg=='how'){v.innerHTML='<h2>Cara kerja</h2><ol><li>Pilih template dari daftar (CapCut atau Alight Motion).</li><li>Klik <b>Gunakan template</b>, editor langsung terbuka.</li><li>Ketuk slot bernomor untuk mengisi atau mengganti foto. Bisa pilih banyak foto sekaligus.</li><li>Tambahkan musik jika perlu, cek preview, lalu tekan <b>Export</b> dan unduh videonya.</li></ol><p class="status">Efek dibuat Fectly mengikuti gaya template, bukan salinan efek asli CapCut atau Alight Motion.</p>';return}
+ if(pg=='contact'){v.innerHTML='<div class="dv"><img class="bn" src="assets/banner.jpg" alt=""><img class="av" src="assets/avatar.jpg" alt=""><h2 style="margin:8px 0 2px">azrinotdev</h2><p class="status">Pengembang Fectly</p></div><a class="ln" href="https://tiktok.com/@realajriinii" target="_blank" rel="noopener"><span>TikTok</span><span>@realajriinii ›</span></a><a class="ln" href="https://t.me/nobledevelopment" target="_blank" rel="noopener"><span>Telegram</span><span>nobledevelopment ›</span></a>';return}
+ const cat=pg=='alight-motion'||pg=='capcut'?pg:'all',hero=pg=='home'?`<section class="hero"><h1>Template video viral<br>CapCut &amp; Alight Motion</h1><p>Pilih template atau tempel link TikTok, YouTube, CapCut, atau Alight Motion. Tambahkan fotomu lalu unduh videonya.</p></section><div class="paste"><input id="lk" class="field" placeholder="Tempel link di sini..."><button class="btn" id="go">Cek</button></div><div class="res" id="lr"></div>`:`<h2>${pg=='capcut'?'Template CapCut':'Preset Alight Motion'}</h2>`;
+ v.innerHTML=hero+`<div class="searchrow"><input id="q" class="field" placeholder="Cari template..." value="${esc(q)}"></div><div class="grid" id="gd">${grid(cat)}</div>`;
+ $('#q').oninput=e=>{q=e.target.value.trim().toLowerCase();$('#gd').innerHTML=grid(cat)};if($('#go'))$('#go').onclick=paste}
+async function paste(){const u=$('#lk').value.trim(),o=$('#lr');if(!/^https?:\/\//i.test(u))return o.textContent='Tempel link yang valid.';
+ const m=u.match(/templateviral\.web\.id\/(?:id\/)?t\/([^/?#]+)/i);if(m){location.hash='#/t/'+m[1];return}
+ o.textContent='Mencari preset...';try{const r=await fetch('/api/preset',{method:'POST',body:JSON.stringify({url:u})}),d=await r.json();if(!d.ok)throw new Error(d.error||'Gagal');const ls=((d.links&&d.links.all)||[]).map(l=>typeof l=='string'?l:l.url).filter(l=>/^https?:\/\//i.test(l||''));
+  o.innerHTML=`<b>${esc(d.caption||'Video ditemukan')}</b><br>`+(ls.length?ls.map(l=>`<a href="${esc(l)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('<br>'):'Tidak ada link preset di caption atau komentar.')}catch(e){o.textContent=(e.message||'Gagal')+' (fitur ini aktif setelah deploy ke Netlify)'}}
+function route(){const h=location.hash.replace(/^#\/?/,''),m=h.match(/^t\/(.+)$/);
+ if(m){const id=decodeURIComponent(m[1]);if(ed.classList.contains('on')&&T&&String(T.id)==id)return;openEd(items.find(x=>String(x.id)==id)||{id,title:'Template '+id,category:'general'});return}
+ if(ed.classList.contains('on'))closeEd();pg=['alight-motion','capcut','how','contact'].includes(h)?h:'home';pageR()}
 /* ===== EDITOR ===== */
 const ed=$('#ed'),cv=$('#cv'),g=cv.getContext('2d');let T=null,S=null,slots=[],t=0,playing=false,last=0,ex=null,audio=null,muted=false,ac=null,pick=0;
 const rnd=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
@@ -50,7 +65,7 @@ function toast(m){const e=$('#ts');e.textContent=m;e.style.display='block';clear
 function openEd(tpl){T=tpl;S=STY[styleOf(tpl)];const m=(tpl.title.match(/(\d+)\s*(foto|klip|video)/i)||[])[1],n=tpl.slots||Math.min(12,Math.max(1,+m||3));slots=Array.from({length:n},()=>null);t=0;playing=false;audio=null;muted=false;$('#vo').textContent='🔊';$('#et').textContent=tpl.title;ed.classList.add('on');document.body.style.overflow='hidden';play(false);strip()}
 function closeEd(){play(false);ed.classList.remove('on');document.body.style.overflow=''}
 function play(v){playing=v;$('#pp').textContent=v?'❚❚':'▶';if(audio){if(v&&!muted)audio.play().catch(()=>{});else audio.pause()}}
-$('#pp').onclick=()=>{if(!slots.some(Boolean))return toast('Tambahkan foto dulu');play(!playing)};$('#cl').onclick=closeEd;
+$('#pp').onclick=()=>{if(!slots.some(Boolean))return toast('Tambahkan foto dulu');play(!playing)};$('#cl').onclick=()=>{history.length>1?history.back():location.hash='#/'};
 $('#vo').onclick=()=>{if(!audio)return $('#pa').click();muted=!muted;audio.muted=muted;$('#vo').textContent=muted?'🔇':'🔊';if(playing&&!muted)audio.play().catch(()=>{})};
 $('#pa').onchange=e=>{const f=e.target.files[0];if(!f)return;audio=new Audio(URL.createObjectURL(f));audio.loop=true;muted=false;$('#vo').textContent='🔊';if(playing)audio.play().catch(()=>{});toast('Musik ditambahkan')};
 $('#br').onpointerdown=e=>{const r=$('#br').getBoundingClientRect();t=Math.max(0,Math.min(DUR-.01,(e.clientX-r.left)/r.width*DUR));if(audio&&audio.duration)audio.currentTime=t%audio.duration};
@@ -89,5 +104,5 @@ $('#ex').onclick=async()=>{if(!slots.some(Boolean))return toast('Tambahkan foto 
  rc.start();await new Promise(res=>ex={t0:performance.now(),done:res});rc.stop();await stopped;if(audio)audio.pause();cv.width=540;cv.height=960;t=0;
  const url=URL.createObjectURL(new Blob(ch,{type:'video/webm'})),nm=(T.title||'fectly').replace(/[^\w]+/g,'-').toLowerCase();
  ov.innerHTML=`<video src="${url}" controls playsinline autoplay loop></video><a class="btn" href="${url}" download="${nm}.webm" style="text-decoration:none">Download video</a><button class="chip" id="oc">Tutup</button>`;$('#oc').onclick=()=>ov.classList.remove('on')};
-load();requestAnimationFrame(tick);})();
+route();fetchItems();window.addEventListener('hashchange',route);requestAnimationFrame(tick);})();
 </script></body></html>
