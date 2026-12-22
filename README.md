@@ -39,3 +39,9 @@ Catatan: Template Viral dapat mengubah struktur HTML atau membatasi akses otomat
 
 ## Akses Fectly
 Fectly berjalan tanpa sistem akun: tidak ada login, register, akses Owner, atau membership/premium. Pengunjung langsung dapat menggunakan website. Template Viral tetap tersedia melalui endpoint `/api/templateviral`.
+
+
+## Editor template (v2)
+Klik **Gunakan template** → langsung masuk editor layar penuh: preview 9:16 real-time, tombol play, slot foto bernomor (ketuk untuk isi/ganti, bisa pilih banyak sekaligus), tombol musik, lalu **Export** (WebM, 17 detik).
+Efek (tilt, punch zoom, RGB ghost, glitch, flash) dibuat mengikuti gaya template: JJ Loop, Glitch, Soft, Cinematic. Gaya dipilih dari judul template. Efek asli CapCut/Alight Motion tidak bisa disalin dari katalog.
+Di localhost endpoint `/api/*` tidak ada, jadi 4 template bawaan dipakai. Setelah deploy ke Netlify katalog Template Viral ikut muncul.
